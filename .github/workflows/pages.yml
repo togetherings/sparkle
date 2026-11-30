@@ -28,6 +28,6 @@ concurrency:
 jobs:
   pages:
     name: Pages
-    uses: togetherings/edugame-kit/.github/workflows/game-pages.yml@v0.3.1
+    uses: togetherings/edugame-kit/.github/workflows/game-pages.yml@v0.3.7
     with:
       folder: game
