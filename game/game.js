@@ -1,7 +1,7 @@
 /* Sparkle: guess the hidden word using letter clues.
  *
- * Made with EduGame Kit: the save helper (edugame.js) saves and scores the same way wherever
- * the game is played (a Kolibri channel, the Kolibri Games games page, Moodle, a website).
+ * Made with Edugame Kit: the save helper (edugame.js) saves and scores the same way wherever
+ * the game is played (a Kolibri channel, the Edugame Hub games page, Moodle, a website).
  *
  * Today's word counts on the scoreboard: each finished daily word reports that day's points,
  * and the scoreboard adds them up (scoring.counts "total"). Each language has its own daily
@@ -182,7 +182,7 @@
     loadBoard();
   }
 
-  /** The scoreboard for this language. Only the Kolibri Games games page has one to show here
+  /** The scoreboard for this language. Only the Edugame Hub games page has one to show here
    *  (in Kolibri channels, coaches and learners see it on the games page). */
   function loadBoard() {
     if (!app.ready) return;
@@ -242,7 +242,7 @@
       b.className += " wide";
     } else if (ch === "Backspace") {
       b.innerHTML = "&#9003;";
-      b.setAttribute("aria-label", t("key.delete"));
+      b.setAttribute("aria-label", t("delete_letter"));
       b.className += " wide";
     } else {
       b.textContent = ch;
@@ -349,7 +349,7 @@
     var key = placeKey();
     var lang = app.lang;
     E.start({ board: lang, resume: true }).then(function (res) {
-      // On the Kolibri Games games page the server's clock decides which day it is, so
+      // On the Edugame Hub games page the server's clock decides which day it is, so
       // changing the device's clock doesn't unlock tomorrow's word. Elsewhere it's the device's.
       var at = res && res.attempt && res.attempt.started_at;
       var date = at ? L.dateKey(new Date(at)) : L.dateKey(new Date());

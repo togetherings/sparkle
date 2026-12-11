@@ -3,16 +3,17 @@
 A word game for learners: guess the hidden word using letter clues, in English or French. Each
 guess lights up its letters:
 
-- **Gold**: the letter is in the word, in this exact spot.
-- **Blue**: the letter is in the word, but in a different spot.
+- **Green**: the letter is in the word, in this exact spot.
+- **Yellow**: the letter is in the word, but in a different spot.
 - **Grey**: the letter is not in the word (or not again).
 
-Gold and blue are easy to tell apart for people with the common kinds of colour blindness.
+The green and yellow are the ones [SINGE](https://github.com/togetherings/singe) uses for right answers (from the
+Okabe-Ito palette), and they're easy to tell apart for people with the common kinds of colour blindness.
 
-Sparkle is a Scored Game made with [EduGame Kit](https://github.com/togetherings/edugame-kit), so the
-same zip works as a Kolibri HTML5 app (with scoreboards from
-[Kolibri Games](https://github.com/togetherings/kolibri-games)), a SCORM 1.2 package for Moodle and
-other learning systems, and a RACHEL module.
+Sparkle is a Scored Game made with [Edugame Kit](https://github.com/togetherings/edugame-kit), so the
+same zip works as a Kolibri HTML5 app, a SCORM 1.2 package for Moodle and other learning systems,
+and a RACHEL module. On [Edugame Hub](https://github.com/togetherings/edugame-hub) (in Kolibri, or on
+its own) it also gets scoreboards, challenges and coach settings.
 
 **Play it in your browser:** https://togetherings.github.io/sparkle/ (results stay in your browser).
 
@@ -26,7 +27,7 @@ other learning systems, and a RACHEL module.
 - **Languages:** English and French, chosen in **Options** (or from Kolibri's language). Each has its
   own daily word, its own stats and **its own scoreboard**, so learners playing in French aren't
   ranked against learners playing in English. A word left half-way in one language waits there.
-- **The scoreboards** on the Kolibri Games games page show everyone's all-time total for each
+- **The scoreboards** on the Edugame Hub games page show everyone's all-time total for each
   language. For a weekly or monthly competition, a coach makes a class challenge there: it has its
   own scoreboards that start at zero, its own daily words, and opens and closes on its own dates.
 
@@ -37,7 +38,7 @@ any form of any word (*chats*, *mangeons*, *petite*). Words are typed without ac
 typed ELEVE, *œuf* is OEUF), and accented letters typed on a keyboard count as plain ones. At the
 end, the word is shown with its accents. The on-screen keyboard is AZERTY.
 
-### Coach settings (Kolibri Games games page)
+### Coach settings (Edugame Hub games page)
 
 | Setting | Choices | Default |
 |---|---|---|
@@ -115,7 +116,7 @@ tests/                  unit tests (Node), and browser tests (Playwright)
 ```bash
 node --test tests/*.test.js           # unit tests
 python3 tests/browser_test.py         # the kit's test page, in English and French
-python3 tests/games_page_test.py      # the Kolibri Games games page (needs kolibri-games)
+python3 tests/games_page_test.py      # the Edugame Hub games page (needs edugame-hub)
 edugame kolibri-test game             # a real Kolibri (needs kolibri)
 ```
 

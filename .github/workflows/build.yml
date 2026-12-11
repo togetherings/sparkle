@@ -1,9 +1,9 @@
-# Checks Sparkle, builds its zips and plays it in a real Kolibri, every time something is pushed.
-# The kit's steps are EduGame Kit's (its game.yml workflow), at the kit release named after "@":
+# Checks Sparkle, builds its zips and plays it in a real Kolibri, on every pull request and every change to main.
+# The kit's steps are Edugame Kit's (its game.yml workflow), at the kit release named after "@":
 # Dependabot (.github/dependabot.yml) opens a pull request here when a new kit release comes out,
-# and these checks run on it. Sparkle's own browser tests use that same kit release.
+# and these checks run on it. Sparkle's own games-page test uses that same kit release.
 #
-#   * Every push: the zips are in the run's "Artifacts" (Actions tab > the run > game-zips).
+#   * Every run: the zips are in the run's "Artifacts" (Actions tab > the run > game-zips).
 #     Screenshots are in "kolibri-screenshots", "browser-screenshots" and "games-page-screenshots".
 #   * Publish a release (Releases > Draft a new release, with a tag like v0.2.0 that matches
 #     "version" in game/edugame.json): the zips are attached to it.
@@ -11,10 +11,16 @@ name: Build
 
 on:
   push:
+    branches: [main]     # pull requests run the checks themselves: pushing to their branch doesn't run them twice
   pull_request:
   release:
     types: [published]
   workflow_dispatch:
+
+# A newer push to the same pull request stops the checks still running for the older one.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 permissions:
   contents: write      # only used to attach the zips to a release
@@ -22,35 +28,15 @@ permissions:
 jobs:
   kit:
     name: Kit
-    uses: togetherings/edugame-kit/.github/workflows/game.yml@v0.3.1
+    uses: togetherings/edugame-kit/.github/workflows/game.yml@v0.6.0
     with:
       folder: game
       tests: node --test tests/*.test.js
+      # Plays Sparkle in the kit's test page (as Kolibri Learn runs it), in English and French.
+      browser-tests: python tests/browser_test.py --screenshots screenshots
 
-  # Plays Sparkle in the kit's test page (as Kolibri Learn runs it), in English and French.
-  browser:
-    name: Browser
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v7
-      - uses: actions/setup-python@v7
-        with:
-          python-version: "3.11"
-      - name: Install the kit (the release the Kit job uses) and a browser
-        run: |
-          KIT_REF="$(grep -o 'game.yml@v[0-9.]*' .github/workflows/build.yml | head -1 | cut -d@ -f2)"
-          pip install playwright "edugame-kit @ git+https://github.com/togetherings/edugame-kit@$KIT_REF"
-          python -m playwright install --with-deps chromium
-      - name: Play Sparkle in the kit's test page
-        run: python tests/browser_test.py --screenshots browser-screenshots
-      - uses: actions/upload-artifact@v7
-        if: always()
-        with:
-          name: browser-screenshots
-          path: browser-screenshots
-          if-no-files-found: ignore
-
-  # Plays Sparkle on the Kolibri Games games page: attempts, and a scoreboard for each language.
+  # Plays Sparkle on the Edugame Hub games page: attempts, and a scoreboard for each language.
+  # (Sparkle's own test, rather than the kit's "games-page: true", because it checks each language's scoreboard.)
   games-page:
     name: Games page
     runs-on: ubuntu-latest
@@ -59,11 +45,11 @@ jobs:
       - uses: actions/setup-python@v7
         with:
           python-version: "3.11"
-      - name: Install the kit, Kolibri Games and a browser
+      - name: Install the kit, Edugame Hub and a browser
         run: |
           KIT_REF="$(grep -o 'game.yml@v[0-9.]*' .github/workflows/build.yml | head -1 | cut -d@ -f2)"
           pip install playwright "edugame-kit @ git+https://github.com/togetherings/edugame-kit@$KIT_REF" \
-            git+https://github.com/togetherings/kolibri-games
+            "edugame-hub @ git+https://github.com/togetherings/edugame-hub@main"
           python -m playwright install --with-deps chromium
       - name: Play Sparkle on the games page
         run: python tests/games_page_test.py --screenshots games-page-screenshots
@@ -79,7 +65,7 @@ jobs:
   checks-passed:
     name: Checks passed
     if: always()
-    needs: [kit, browser, games-page]
+    needs: [kit, games-page]
     runs-on: ubuntu-latest
     steps:
       - name: Every check passed

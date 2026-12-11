@@ -1,9 +1,9 @@
 # Publishes Sparkle to GitHub Pages (https://togetherings.github.io/sparkle/): a front page, and
-# the game to play in the browser, in English and French. The steps are EduGame Kit's (its
+# the game to play in the browser, in English and French. The steps are Edugame Kit's (its
 # game-pages.yml workflow), at the kit release named after "@", which Dependabot keeps up to date.
 # Played there, results stay in the visitor's browser and the day comes from their device's clock.
 #
-# One-time setup (see EduGame Kit's docs/platforms/GITHUB_PAGES.md):
+# One-time setup (see Edugame Kit's docs/platforms/GITHUB_PAGES.md):
 #   1. Settings > Pages > Source: GitHub Actions.
 #   2. To count visits with GoatCounter: Settings > Secrets and variables > Actions >
 #      Variables > New repository variable: GOATCOUNTER_CODE = your GoatCounter code.
@@ -28,6 +28,6 @@ concurrency:
 jobs:
   pages:
     name: Pages
-    uses: togetherings/edugame-kit/.github/workflows/game-pages.yml@v0.3.1
+    uses: togetherings/edugame-kit/.github/workflows/game-pages.yml@v0.6.0
     with:
       folder: game

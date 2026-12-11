@@ -2,10 +2,17 @@
 
 ## Unreleased (0.2.0)
 
-- **Made with EduGame Kit** (0.3.1). One zip now works as a Kolibri HTML5 app in a channel (added
-  through Kolibri Studio, with scoreboards from Kolibri Games under "Scored Games in Learn"), a SCORM
-  1.2 package for Moodle and other learning systems, and a RACHEL module, as well as on the Kolibri
-  Games games page. The kit's Options button chooses light or dark, and the language.
+- **About** (ⓘ in the header) explains the game and credits the word lists.
+- **New clue colours:** green for the right spot and yellow for the wrong spot (grey for not in the word), the
+  green and yellow SINGE uses for right answers. They follow the colours most word-game players know, and stay easy
+  to tell apart with colour blindness. Gold and blue meant less on their own. The icon and the header's colour (a
+  dark green) match. Sparkles stay gold.
+- Clearer edges: buttons, and the yellow tiles and keys in the light theme, have edges that stand out against the
+  page. Text grows with the kit's text size choice.
+- **Made with Edugame Kit** (0.6.0). One zip now works as a Kolibri HTML5 app in a channel (added
+  through Kolibri Studio, with scoreboards from Edugame Hub under "Scored Games in Learn"), a SCORM
+  1.2 package for Moodle and other learning systems, and a RACHEL module, as well as on the Edugame Hub
+  games page. The kit's Options button chooses light or dark, and the language.
 - **French**, with its own daily words, stats and scoreboard: each language is its own board
   (`en`, `fr`), so French and English players aren't ranked together. French words are typed
   without accents, accented keys count as plain letters, and the word is shown with its accents at
@@ -21,7 +28,7 @@
 - Sparkle is a **Scored Game** (`"type": "scored"`), one of the three kinds of game in Kolibri
   Games 0.2.0 (Saved, Scored and Server Games), which replace Free-play Games.
 - GitHub: the kit's Build and Pages workflows, at a kit release, with Dependabot; browser tests on
-  the kit's test page and on the Kolibri Games games page, and a real-Kolibri test.
+  the kit's test page and on the Edugame Hub games page, and a real-Kolibri test.
 
 ## 0.1.0
 

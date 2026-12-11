@@ -1,7 +1,7 @@
 """
-Browser test: plays Sparkle on the Kolibri Games games page (its SDK, sandbox, attempts and
-scoreboards), using the Kolibri Games preview server. Needs EduGame Kit, Playwright with Chromium,
-and the kolibri-games package (pip install, or a checkout on PYTHONPATH).
+Browser test: plays Sparkle on the Edugame Hub games page (its SDK, sandbox, attempts and
+scoreboards), using the Edugame Hub preview server. Needs Edugame Kit, Playwright with Chromium,
+and the edugame-hub package (pip install, or a checkout on PYTHONPATH).
 
     python3 tests/games_page_test.py [--screenshots DIR]
 
@@ -37,10 +37,10 @@ def build():
 
 
 def serve(port):
-    os.environ["KOLIBRI_GAMES_PATH"] = build()
-    os.environ["KOLIBRI_HOME"] = tempfile.mkdtemp(prefix="sparkle-e2e-")
-    os.environ["KOLIBRI_GAMES_DEV_QUIET"] = "1"
-    from kolibri_games import devserver, registry
+    os.environ["EDUGAME_HUB_PATH"] = build()
+    os.environ["EDUGAME_HUB_HOME"] = tempfile.mkdtemp(prefix="sparkle-e2e-")
+    os.environ["EDUGAME_HUB_DEV_QUIET"] = "1"
+    from edugame_hub import devserver, registry
 
     registry.discover(refresh=True)
     server = ThreadingHTTPServer(("127.0.0.1", port), devserver.Handler)
@@ -60,7 +60,7 @@ def saved_word(page, lang="en"):
     """Today's secret word, read from the learner's saved data (as a coach could)."""
     f = game_frame(page)
     return f.evaluate(
-        """(lang) => KolibriGames.getState().then(s => SparkleLogic.unhide(s._save.w["free|" + lang].w))""", lang
+        """(lang) => EdugameHub.getState().then(s => SparkleLogic.unhide(s._save.w["free|" + lang].w))""", lang
     )
 
 
