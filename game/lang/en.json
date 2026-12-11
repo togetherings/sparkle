@@ -9,7 +9,7 @@
   },
   "title": "Sparkle",
   "description": "Guess the hidden word using letter clues. One new word a day, plus practice words.",
-  "about": ["Guess the hidden word in six tries. Each guess lights up its letters: gold for a letter in the right spot, blue for a letter that's in the word somewhere else, and grey for a letter that isn't in it.", "Today's word counts on the scoreboard, and there's a new one every day. Practice words never count, so play as many as you like."],
+  "about": ["Guess the hidden word in six tries. Each guess lights up its letters: green for a letter in the right spot, yellow for a letter that's in the word somewhere else, and grey for a letter that isn't in it.", "Today's word counts on the scoreboard, and there's a new one every day. Practice words never count, so play as many as you like."],
   "credits": ["English words: the English Speller Database (ESDB), by Kevin Atkinson.", "French words: Grammalecte's French spelling dictionary, by Olivier R. and its contributors (Mozilla Public License 2.0), and FrequencyWords, by Hermit Dave (CC BY-SA 4.0)."],
   "logo": "Sparkle",
   "lead": "Guess the hidden word using letter clues.",

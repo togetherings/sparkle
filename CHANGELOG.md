@@ -3,8 +3,12 @@
 ## Unreleased (0.2.0)
 
 - **About** (ⓘ in the header) explains the game and credits the word lists.
-- Clearer colours: buttons have a darker edge, and the header's colour is a darker gold, so both stand out
-  enough in light and dark themes. Text grows with the kit's text size choice.
+- **New clue colours:** green for the right spot and yellow for the wrong spot (grey for not in the word), the
+  green and yellow SINGE uses for right answers. They follow the colours most word-game players know, and stay easy
+  to tell apart with colour blindness. Gold and blue meant less on their own. The icon and the header's colour (a
+  dark green) match. Sparkles stay gold.
+- Clearer edges: buttons, and the yellow tiles and keys in the light theme, have edges that stand out against the
+  page. Text grows with the kit's text size choice.
 - **Made with Edugame Kit** (0.6.0). One zip now works as a Kolibri HTML5 app in a channel (added
   through Kolibri Studio, with scoreboards from Edugame Hub under "Scored Games in Learn"), a SCORM
   1.2 package for Moodle and other learning systems, and a RACHEL module, as well as on the Edugame Hub

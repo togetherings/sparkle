@@ -3,16 +3,17 @@
 A word game for learners: guess the hidden word using letter clues, in English or French. Each
 guess lights up its letters:
 
-- **Gold**: the letter is in the word, in this exact spot.
-- **Blue**: the letter is in the word, but in a different spot.
+- **Green**: the letter is in the word, in this exact spot.
+- **Yellow**: the letter is in the word, but in a different spot.
 - **Grey**: the letter is not in the word (or not again).
 
-Gold and blue are easy to tell apart for people with the common kinds of colour blindness.
+The green and yellow are the ones [SINGE](https://github.com/togetherings/singe) uses for right answers (from the
+Okabe-Ito palette), and they're easy to tell apart for people with the common kinds of colour blindness.
 
 Sparkle is a Scored Game made with [Edugame Kit](https://github.com/togetherings/edugame-kit), so the
-same zip works as a Kolibri HTML5 app (with scoreboards from
-[Edugame Hub](https://github.com/togetherings/edugame-hub)), a SCORM 1.2 package for Moodle and
-other learning systems, and a RACHEL module.
+same zip works as a Kolibri HTML5 app, a SCORM 1.2 package for Moodle and other learning systems,
+and a RACHEL module. On [Edugame Hub](https://github.com/togetherings/edugame-hub) (in Kolibri, or on
+its own) it also gets scoreboards, challenges and coach settings.
 
 **Play it in your browser:** https://togetherings.github.io/sparkle/ (results stay in your browser).
 
