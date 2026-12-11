@@ -1,8 +1,8 @@
-"""Plays Sparkle in EduGame Kit's test page, in Chromium.
+"""Plays Sparkle in Edugame Kit's test page, in Chromium.
 
     python3 tests/browser_test.py [--kit path/to/edugame-kit] [--screenshots out/]
 
-Needs EduGame Kit (installed, or a copy given with --kit) and Playwright for Python.
+Needs Edugame Kit (installed, or a copy given with --kit) and Playwright for Python.
 The test page pretends to be a learning system (SCORM 1.2, with Kolibri's rules), the way
 Kolibri Learn runs the game. It checks that:
 

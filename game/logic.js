@@ -158,7 +158,7 @@
    *   w: {"free|en": {t: "2026-11-02", w: hidden word, n: guesses allowed, g: [...], r: "" | "won" | "lost", p}},
    *   s: {"free|en": [played, won, streak, best streak, last day played (dayNumber), points, solved in 1, in 2, ...]},
    *   x: {en: [practice played, practice solved]}}
-   *  Each key is a place to play ("free", or "c<challenge id>" on the Kolibri Games games page) and a
+   *  Each key is a place to play ("free", or "c<challenge id>" on the Edugame Hub games page) and a
    *  language: each language has its own daily words, stats and scoreboard. "w" keeps only the
    *  latest daily word of each. */
   var MAX_PLACES = 6;

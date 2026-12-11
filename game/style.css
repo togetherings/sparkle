@@ -4,6 +4,7 @@
   --ink: #1f2433;
   --muted: #5e6475;
   --line: #dcd8cf;
+  --edge: #8a8577;     /* edges of things to press: 3:1 against the page */
   --key: #e3e1db;
   --key-ink: #1f2433;
   --hit: #f5b700;      /* the spark: right letter, right spot */
@@ -19,13 +20,13 @@
 }
 /* Dark: the Options panel's choice (<html data-theme>), or the device's when there's no choice yet */
 :root[data-theme=dark] {
-  --bg: #12151f; --panel: #1b2030; --ink: #eef0f5; --muted: #a7adbd; --line: #313849;
+  --bg: #12151f; --panel: #1b2030; --ink: #eef0f5; --muted: #a7adbd; --line: #313849; --edge: #6b7389;
   --key: #3a4155; --key-ink: #eef0f5; --miss: #4b5163; --go: #f5b700; --go-ink: #2a1d00; --warn: #ff8a80;
   color-scheme: dark;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme]) {
-    --bg: #12151f; --panel: #1b2030; --ink: #eef0f5; --muted: #a7adbd; --line: #313849;
+    --bg: #12151f; --panel: #1b2030; --ink: #eef0f5; --muted: #a7adbd; --line: #313849; --edge: #6b7389;
     --key: #3a4155; --key-ink: #eef0f5; --miss: #4b5163; --go: #f5b700; --go-ink: #2a1d00; --warn: #ff8a80;
     color-scheme: dark;
   }
@@ -35,7 +36,7 @@
 html, body { height: 100%; }
 body {
   margin: 0; background: var(--bg); color: var(--ink);
-  font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font: 1rem/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   -webkit-tap-highlight-color: transparent;
 }
 [hidden] { display: none !important; }
@@ -48,7 +49,7 @@ h2 { font-size: 1.05rem; margin: 0 0 .4rem; }
 .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
 button {
-  font: inherit; font-weight: 600; border: 1px solid var(--line); background: var(--panel); color: var(--ink);
+  font: inherit; font-weight: 600; border: 1px solid var(--edge); background: var(--panel); color: var(--ink);
   border-radius: .6rem; padding: .6rem 1.1rem; cursor: pointer; min-height: 2.75rem;
 }
 button.go { background: var(--go); color: var(--go-ink); border-color: var(--go); }

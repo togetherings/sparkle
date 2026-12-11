@@ -1,9 +1,9 @@
 # Notes for working on this repository
 
-- Sparkle is a Scored Game made with EduGame Kit (github.com/togetherings/edugame-kit): its docs
+- Sparkle is a Scored Game made with Edugame Kit (github.com/togetherings/edugame-kit): its docs
   (MAKING_GAMES.md, HELPER.md, SCORING.md, LANGUAGES.md) describe edugame.json, the save helper and
-  the workflows. It reaches Kolibri through Kolibri Studio (channels); Kolibri Games
-  (github.com/togetherings/kolibri-games) shows its scoreboards, and can also run it on its games page.
+  the workflows. It reaches Kolibri through Kolibri Studio (channels); Edugame Hub
+  (github.com/togetherings/edugame-hub) shows its scoreboards, and can also run it on its games page.
 - `game/` is the game folder (`edugame check game`, `edugame build game`, `edugame preview game`).
   Keep everything in it relative and self-contained: no network, no build step, plain ES5-style
   JavaScript that runs on old tablets.
@@ -24,6 +24,6 @@
   learner's word for the day; only do it in a new version, and say so in the CHANGELOG.
 - Bump `version` in game/edugame.json and add a CHANGELOG entry before a release.
 - Tests: `node --test tests/*.test.js`, `python3 tests/browser_test.py` (the kit's test page),
-  `python3 tests/games_page_test.py` (needs kolibri-games), `edugame kolibri-test game` (a real
+  `python3 tests/games_page_test.py` (needs edugame-hub), `edugame kolibri-test game` (a real
   Kolibri; CI runs it in the Kit job).
 - Writing style for anything users see: plain words, sentence case, active voice.
